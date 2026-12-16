@@ -53,3 +53,48 @@ if(carousel){
  document.querySelectorAll('.open-reviews').forEach(b=>b.addEventListener('click',()=>openReview(0,b)));render();
 }
 
+
+// The floating mascot and label share one accessible contact trigger.
+(function initContactWidget(){
+ if(document.querySelector('.contact-launcher'))return;
+ document.body.insertAdjacentHTML('beforeend', `
+  <button type="button" class="contact-launcher" aria-haspopup="dialog" aria-controls="contact-dialog" aria-expanded="false">
+   <img src="assets/contact-mascot.png" width="300" height="300" alt="" aria-hidden="true">
+   <span>Contact Us</span>
+  </button>
+  <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-dialog-title">
+   <button type="button" class="contact-dialog-close" aria-label="Close contact popup" autofocus>&times;</button>
+   <h2 id="contact-dialog-title">Contact Us</h2>
+   <p>Need a repair? We're happy to help!</p>
+   <a class="contact-number" href="tel:+17028980888">(702) 898-0888</a>
+   <div class="contact-options">
+    <a class="contact-option contact-option-primary" href="tel:+17028980888">Call us</a>
+    <a class="contact-option" href="sms:+17028980888">Text us</a>
+   </div>
+   <div class="contact-visit">
+    <p>Mon–Sat: 10am–7pm · Sun: Closed<br>2777 W Craig Rd, Ste. 102<br>North Las Vegas, NV 89032</p>
+    <a class="contact-directions" href="https://www.google.com/maps/dir/?api=1&amp;destination=2777+W+Craig+Rd+Ste+102+North+Las+Vegas+NV+89032" target="_blank" rel="noopener noreferrer">Get directions</a>
+   </div>
+  </dialog>`);
+ const launcher=document.querySelector('.contact-launcher');
+ const dialog=document.querySelector('#contact-dialog');
+ let previousOverflow='';
+ launcher.addEventListener('click',()=>{
+  if(dialog.open)return;
+  previousOverflow=document.body.style.overflow;
+  dialog.showModal();
+  document.body.style.overflow='hidden';
+  launcher.setAttribute('aria-expanded','true');
+ });
+ dialog.querySelector('.contact-dialog-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{
+  if(event.target!==dialog)return;
+  const rect=dialog.getBoundingClientRect();
+  if(event.clientX<rect.left||event.clientX>rect.right||event.clientY<rect.top||event.clientY>rect.bottom)dialog.close();
+ });
+ dialog.addEventListener('close',()=>{
+  document.body.style.overflow=previousOverflow;
+  launcher.setAttribute('aria-expanded','false');
+  launcher.focus({preventScroll:true});
+ });
+})();
