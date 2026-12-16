@@ -69,7 +69,7 @@ if(carousel){
    <a class="contact-number" href="tel:+17028980888">(702) 898-0888</a>
    <div class="contact-options">
     <a class="contact-option contact-option-primary" href="tel:+17028980888">Call us</a>
-    <a class="contact-option" href="sms:+17028980888">Text us</a>
+    <a class="contact-option" href="sms:+17025615145">Text us</a>
    </div>
    <div class="contact-visit">
     <p>Mon–Sat: 10am–7pm · Sun: Closed<br>2777 W Craig Rd, Ste. 102<br>North Las Vegas, NV 89032</p>
