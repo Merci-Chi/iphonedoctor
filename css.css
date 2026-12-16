@@ -145,12 +145,12 @@ html{scroll-padding-top:calc(var(--site-header-height,180px) + 16px)}
 .contact-dialog .contact-dialog-close:hover{background:#e2e7ed}
 .contact-dialog h2{font-family:Manrope,'DM Sans',sans-serif;font-size:25px;line-height:1.25;letter-spacing:-.7px;margin:0 38px 6px 0}
 .contact-dialog p{margin:0;text-align:left;font-size:15px;line-height:1.55;color:#607188}
-.contact-dialog .contact-number{display:block;font-weight:800;font-size:22px;line-height:1.4;margin:16px 0 12px}
-.contact-dialog .contact-options{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.contact-dialog .contact-options{display:grid;grid-template-columns:1fr;gap:9px;margin-top:16px}
 .contact-dialog .contact-option{
- display:flex;align-items:center;justify-content:center;gap:7px;padding:12px 8px;min-height:46px;border-radius:8px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;min-height:46px;border-radius:8px;
  background:#fff;border:1px solid #d6dfeb;color:#102541;font-weight:700;font-size:15px;line-height:1.35;text-align:center;
 }
+.contact-dialog .contact-option strong{font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .contact-dialog .contact-option:hover{background:#f0f3f7}
 .contact-dialog .contact-option-primary{background:#e31937;border-color:#e31937;color:#fff}
 .contact-dialog .contact-option-primary:hover{background:#c3122e;border-color:#c3122e}

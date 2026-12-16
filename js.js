@@ -66,10 +66,9 @@ if(carousel){
    <button type="button" class="contact-dialog-close" aria-label="Close contact popup" autofocus>&times;</button>
    <h2 id="contact-dialog-title">Contact Us</h2>
    <p>Need a repair? We're happy to help!</p>
-   <a class="contact-number" href="tel:+17028980888">(702) 898-0888</a>
    <div class="contact-options">
-    <a class="contact-option contact-option-primary" href="tel:+17028980888">Call us</a>
-    <a class="contact-option" href="sms:+17025615145">Text us</a>
+    <a class="contact-option contact-option-primary" href="tel:+17028980888"><span>Call us</span><strong>(702) 898-0888</strong></a>
+    <a class="contact-option" href="sms:+17025615145"><span>Text us</span><strong>(702) 561-5145</strong></a>
    </div>
    <div class="contact-visit">
     <p>Mon–Sat: 10am–7pm · Sun: Closed<br>2777 W Craig Rd, Ste. 102<br>North Las Vegas, NV 89032</p>
