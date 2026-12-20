@@ -2,7 +2,8 @@ const icon=name=>`<img class="icon" src="assets/icons/${name}.svg" alt="" aria-h
 const siteHeader=document.querySelector('.site-header');
 if(siteHeader){
  const syncHeaderHeight=()=>document.documentElement.style.setProperty('--site-header-height',siteHeader.getBoundingClientRect().height+'px');
- new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+ if('ResizeObserver' in window)new ResizeObserver(syncHeaderHeight).observe(siteHeader);
+ else addEventListener('resize',syncHeaderHeight);
  syncHeaderHeight();
 }
 if(document.querySelector('#hero-video')){
@@ -26,15 +27,76 @@ addEventListener('scroll',scheduleAudioFade,{passive:true});
 addEventListener('resize',scheduleAudioFade);
 addEventListener('pageshow',scheduleAudioFade);
 document.addEventListener('visibilitychange',fadeAudio);
-const audioLayoutObserver=new ResizeObserver(scheduleAudioFade);
-audioLayoutObserver.observe(video);
-if(siteHeader)audioLayoutObserver.observe(siteHeader);
+if('ResizeObserver' in window){
+ const audioLayoutObserver=new ResizeObserver(scheduleAudioFade);
+ audioLayoutObserver.observe(video);
+ if(siteHeader)audioLayoutObserver.observe(siteHeader);
+}
 fadeAudio();
-function syncMedia(){sound.setAttribute('aria-pressed',String(!video.muted));sound.innerHTML=icon(video.muted?'volume_off':'volume_up')+`<span>${video.muted?'Sound off — tap to listen':'Sound on'}</span>`;play.innerHTML=icon(video.paused?'play_arrow':'pause');play.setAttribute('aria-label',video.paused?'Play background video':'Pause background video')}
-sound.addEventListener('click',async()=>{video.muted=!video.muted;if(video.paused){try{await video.play()}catch{}}syncMedia()});
-play.addEventListener('click',async()=>{if(video.paused){try{await video.play()}catch{}}else video.pause();syncMedia()});
-video.addEventListener('play',syncMedia);video.addEventListener('pause',syncMedia);video.addEventListener('volumechange',syncMedia);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){video.autoplay=false;video.pause()}else{video.play().catch(syncMedia)}syncMedia();
+function syncMedia(){
+ const paused=video.paused;
+ sound.setAttribute('aria-pressed',String(!video.muted));
+ sound.innerHTML=icon(video.muted?'volume_off':'volume_up')+`<span>${video.muted?'Sound off — tap to listen':'Sound on'}</span>`;
+ play.innerHTML=icon(paused?'play_arrow':'pause')+'<span class="play-label">Play video</span>';
+ play.toggleAttribute('data-paused',paused);
+ play.setAttribute('aria-label',paused?'Play background video':'Pause background video');
+}
+sound.addEventListener('click',()=>{
+ video.muted=!video.muted;
+ resumeOnView=true;
+ if(video.paused)video.play().catch(syncMedia);
+ syncMedia();
+});
+play.addEventListener('click',()=>{
+ resumeOnView=video.paused;
+ if(resumeOnView)video.play().catch(syncMedia);
+ else video.pause();
+ syncMedia();
+});
+video.addEventListener('play',syncMedia);
+video.addEventListener('pause',syncMedia);
+video.addEventListener('volumechange',syncMedia);
+
+const mobileHero=matchMedia('(max-width: 650px)');
+const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
+let resumeOnView=true;
+let heroVisible=false;
+let mobileSource=mobileHero.matches;
+video.defaultMuted=true;
+video.muted=true;
+video.playsInline=true;
+
+function attemptAutoplay(){
+ if(!resumeOnView||!heroVisible||document.hidden||reducedMotion.matches||!video.muted||!video.paused)return;
+ video.play().catch(syncMedia);
+}
+function setHeroVisibility(visible){
+ heroVisible=visible;
+ const launcher=document.querySelector('.contact-launcher');
+ if(launcher&&!launcher.contains(document.activeElement))launcher.toggleAttribute('data-hero-visible',visible);
+ if(visible)attemptAutoplay();
+ else if(video.muted&&!video.paused)video.pause();
+}
+if('IntersectionObserver' in window){
+ new IntersectionObserver(([entry])=>setHeroVisibility(entry.isIntersecting),{threshold:0.05}).observe(video);
+}else{
+ requestAnimationFrame(()=>setHeroVisibility(true));
+}
+document.addEventListener('visibilitychange',attemptAutoplay);
+addEventListener('pageshow',attemptAutoplay);
+reducedMotion.addEventListener('change',()=>{
+ if(reducedMotion.matches)video.pause();
+ else attemptAutoplay();
+});
+video.addEventListener('error',()=>{
+ if(!mobileSource)return;
+ mobileSource=false;
+ video.src=video.dataset.desktopSrc;
+ attemptAutoplay();
+});
+video.src=mobileSource?video.dataset.mobileSrc:video.dataset.desktopSrc;
+syncMedia();
+
 
 }
 const reviews=[{"author":"Jennie Peng","text":"ABSOLUTELY RECOMMEND! I found my old iPhone XS Max, which had a broken back glass and front screen leaking. I visited three other stores, but they don’t have parts for such an old phone. However, the boss here found one for me and fixed it really fast! I thought it would take 2- 3 days, because he had to buy the parts for the phone. I drop the phone in the afternoon and the very second morning, he informed me to pick up the phone. The boss is really nice and patient!","full":true,"photos":[{"src":"assets/reviews/jennie-iphone-front.png","alt":"iPhone XS Max front from Jennie Peng’s review"},{"src":"assets/reviews/jennie-iphone-back.png","alt":"iPhone XS Max back from Jennie Peng’s review"}]},{"author":"Jacob Anderson","text":"Had a great experience replacing my shattered s21 ultra screen. Nacho was friendly, professional, and offered great value. I will return.","full":true,"photos":[{"src":"assets/reviews/jacob-samsung-cracked-screen.png","alt":"Samsung S21 Ultra cracked screen from Jacob Anderson’s review"},{"src":"assets/reviews/jacob-samsung-back-workbench.png","alt":"Samsung S21 Ultra back on a workbench from Jacob Anderson’s review"},{"src":"assets/reviews/jacob-samsung-front.png","alt":"Samsung S21 Ultra front on a countertop from Jacob Anderson’s review"},{"src":"assets/reviews/jacob-samsung-back.png","alt":"Samsung S21 Ultra back on a countertop from Jacob Anderson’s review"}]},{"author":"Laura Jones","text":"Wonderful experience. Very affordable and didn't charge a crazy diagnostic fee. Service was complete in less than 2 hours. We will definitely use for all electronic repairs.","full":true,"photos":[]}];
