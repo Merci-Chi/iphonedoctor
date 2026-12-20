@@ -222,3 +222,42 @@ html{scroll-padding-top:calc(var(--site-header-height,180px) + 16px)}
 @media(max-width:520px){
  #services :is(.repair-service--storefront,.repair-service--entrance,.repair-service--interior)::before{height:190px}
 }
+/* Instagram tab: one shell morphs from a compact badge into a profile card. */
+.instagram-tab{
+ --ig-tab-size:46px;--ig-tab-width:272px;--ig-tab-height:141px;
+ position:fixed;top:48%;right:max(8px,env(safe-area-inset-right));z-index:59;
+ width:var(--ig-tab-size);height:var(--ig-tab-size);max-width:calc(100vw - 16px);
+ color:#fff;border-radius:999px;background:linear-gradient(145deg,#6736b3,#af145e 57%,#bb371f);
+ box-shadow:0 5px 16px #17243b38;
+ transition:width .28s cubic-bezier(.2,.75,.25,1),height .28s cubic-bezier(.2,.75,.25,1),border-radius .28s ease,box-shadow .28s ease;
+}
+.instagram-tab.is-open{width:var(--ig-tab-width);height:var(--ig-tab-height);border-radius:18px;box-shadow:0 12px 36px #17243b50}
+.instagram-tab-toggle{
+ position:absolute;top:0;right:0;width:var(--ig-tab-size);height:var(--ig-tab-size);display:grid;place-items:center;
+ border:0;border-radius:999px;background:transparent;color:inherit;padding:0;z-index:1;cursor:pointer;
+}
+.instagram-tab-toggle:focus-visible,.instagram-tab-link:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.instagram-tab-toggle svg{grid-area:1/1;display:block;width:22px;height:22px;transition:transform .24s ease,opacity .18s ease}
+.instagram-tab-toggle .ig-close{opacity:0;transform:rotate(-55deg) scale(.6)}
+.instagram-tab.is-open .ig-camera{opacity:0;transform:rotate(45deg) scale(.65)}
+.instagram-tab.is-open .ig-close{opacity:1;transform:none}
+.instagram-tab-panel{
+ position:absolute;inset:0;display:grid;align-content:start;gap:2px;overflow:hidden;border-radius:inherit;
+ padding:15px 15px 13px;visibility:hidden;opacity:0;pointer-events:none;
+ transition:opacity .14s ease,visibility 0s linear .14s;
+}
+.instagram-tab.is-open .instagram-tab-panel{visibility:visible;opacity:1;pointer-events:auto;transition:opacity .17s ease .10s}
+.instagram-tab-panel>span,.instagram-tab-panel>strong{margin:0;padding-right:30px;line-height:1.25;white-space:nowrap}
+.instagram-tab-panel>span{font-size:12px;font-weight:600}
+.instagram-tab-panel>strong{font-size:16px;font-weight:800}
+.instagram-tab-link{
+ display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;margin-top:9px;
+ padding:6px 8px;border:1px solid #fff9;border-radius:8px;background:#ffffff17;color:#fff;
+ font-size:13px;font-weight:750;text-align:center;
+}
+.instagram-tab-link:hover{background:#ffffff2c}
+.instagram-tab-link svg{width:14px;height:14px;flex:none}
+@media(max-height:460px){.instagram-tab{top:42%}}
+@media(prefers-reduced-motion:reduce){
+ .instagram-tab,.instagram-tab-panel,.instagram-tab.is-open .instagram-tab-panel,.instagram-tab-toggle svg{transition:none}
+}

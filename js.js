@@ -159,3 +159,45 @@ if(carousel){
   launcher.focus({preventScroll:true});
  });
 })();
+/* Animated profile shortcut without loading Instagram until the link is opened. */
+(function initInstagramTab(){
+ if(document.querySelector('.instagram-tab'))return;
+ document.body.insertAdjacentHTML('beforeend', `
+  <aside class="instagram-tab" aria-label="iPhone Doctor on Instagram">
+   <button type="button" class="instagram-tab-toggle" aria-label="Open Instagram tab" aria-expanded="false" aria-controls="instagram-tab-panel">
+    <svg class="ig-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+    <svg class="ig-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><path d="m6 6 12 12M18 6 6 18"/></svg>
+   </button>
+   <div id="instagram-tab-panel" class="instagram-tab-panel" aria-hidden="true" inert>
+    <span>Instagram</span>
+    <strong>@nachothephoneplug</strong>
+    <a class="instagram-tab-link" href="https://www.instagram.com/nachothephoneplug?lqvp=MWtyd3oyZTNzM3FjaA==" target="_blank" rel="noopener noreferrer">
+     View profile <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 18 18 6M8 6h10v10"/></svg>
+    </a>
+   </div>
+  </aside>`);
+ const tab=document.querySelector('.instagram-tab');
+ const toggle=tab.querySelector('.instagram-tab-toggle');
+ const panel=tab.querySelector('#instagram-tab-panel');
+ const link=panel.querySelector('a');
+ function setOpen(open){
+  tab.classList.toggle('is-open',open);
+  toggle.setAttribute('aria-expanded',String(open));
+  toggle.setAttribute('aria-label',open?'Close Instagram tab':'Open Instagram tab');
+  panel.setAttribute('aria-hidden',String(!open));
+  panel.toggleAttribute('inert',!open);
+  link.tabIndex=open?0:-1;
+ }
+ setOpen(false);
+ toggle.addEventListener('click',()=>setOpen(!tab.classList.contains('is-open')));
+ document.addEventListener('click',event=>{
+  if(tab.classList.contains('is-open')&&!tab.contains(event.target))setOpen(false);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&tab.classList.contains('is-open')){
+   const restore=tab.contains(document.activeElement);
+   setOpen(false);
+   if(restore)toggle.focus({preventScroll:true});
+  }
+ });
+})();
