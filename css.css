@@ -206,18 +206,19 @@ html{scroll-padding-top:calc(var(--site-header-height,180px) + 16px)}
  header nav a,header nav a:first-child{min-height:44px;font-size:12px}
 }
 
-/* Storefront photography behind the first two service cards. */
+/* Storefront photography behind the service cards. */
 #services .repair-service--storefront{--service-photo:url('assets/services-storefront.jpg')}
 #services .repair-service--entrance{--service-photo:url('assets/services-entrance.jpg')}
-#services :is(.repair-service--storefront,.repair-service--entrance){
+#services .repair-service--interior{--service-photo:url('assets/store-interior-craig.jpg')}
+#services :is(.repair-service--storefront,.repair-service--entrance,.repair-service--interior){
  position:relative;isolation:isolate;overflow:hidden;background:#faf9f7;
 }
-#services :is(.repair-service--storefront,.repair-service--entrance)::before{
+#services :is(.repair-service--storefront,.repair-service--entrance,.repair-service--interior)::before{
  content:"";position:absolute;inset:0 0 auto;height:218px;z-index:-1;pointer-events:none;
  background:linear-gradient(0deg,#faf9f7 0%,#faf9f7ee 27%,#faf9f76b 65%,#faf9f71a 100%),
             linear-gradient(90deg,#faf9f7 3%,#faf9f7db 26%,#faf9f700 80%),
             var(--service-photo) center 42% / cover no-repeat;
 }
 @media(max-width:520px){
- #services :is(.repair-service--storefront,.repair-service--entrance)::before{height:190px}
+ #services :is(.repair-service--storefront,.repair-service--entrance,.repair-service--interior)::before{height:190px}
 }
